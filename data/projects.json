@@ -1,1 +1,126 @@
-[]
+[
+  {
+    "id": "legacy-mine-sweeper-robot",
+    "title": "Mine Sweeper Robot",
+    "status": "Completed",
+    "startDate": "Aug 2026",
+    "endDate": "Oct 2026",
+    "summary": "An autonomous robotics build developed to explore sensing, navigation, and iterative hardware troubleshooting.",
+    "description": "Built and tested a small autonomous robot, documenting five design iterations and tracing failures to their root causes. The project helped develop practical experience in embedded programming, system integration, and iterative prototyping.",
+    "technologies": [
+      "ESP32",
+      "C++",
+      "Autonomous robotics"
+    ],
+    "role": "Designed, programmed, assembled, and iteratively tested the robot.",
+    "pageUrl": "/portfolio/mine-sweeper-robot/",
+    "link": "https://github.com/iluvtaho/mine-sweeper-robot",
+    "images": [
+      "/assets/img/mine-sweeper-final.jpg"
+    ],
+    "featured": true,
+    "metrics": [
+      {
+        "value": "5",
+        "label": "Documented design trials"
+      },
+      {
+        "value": "113 s",
+        "label": "Fastest test-field completion"
+      }
+    ]
+  },
+  {
+    "id": "legacy-micronas",
+    "title": "MicroNAS: Personal Cloud Storage Device",
+    "status": "Completed",
+    "startDate": "Aug 2026",
+    "endDate": "Aug 2026",
+    "summary": "A compact MicroSD-based personal cloud storage device built around an ESP32.",
+    "description": "Designed the 3D-printed enclosure in Fusion 360, soldered and assembled the circuit, and developed ESP32 firmware for MicroSD access and web integration. Submitted to CUTC Transform Hackathon 2026.",
+    "technologies": [
+      "ESP32",
+      "C++",
+      "MicroSD",
+      "Fusion 360",
+      "Soldering"
+    ],
+    "role": "Electronics assembly, firmware development, and enclosure CAD.",
+    "pageUrl": "/portfolio/micronas/",
+    "link": "https://github.com/iluvtaho/MicroNAS",
+    "images": [
+      "/assets/img/micronas.jpg"
+    ],
+    "featured": false
+  },
+  {
+    "id": "legacy-temperature-monitoring-box",
+    "title": "Automated Temperature Monitoring Box",
+    "status": "Completed",
+    "startDate": "Sep 2026",
+    "endDate": "Oct 2026",
+    "summary": "A commissioned Arduino-based system that measures room temperature after detecting room entry and displays a simple heating or cooling recommendation.",
+    "description": "Designed and assembled a temperature-monitoring system around an Arduino Uno R3, PIR motion sensing, a servo-positioned temperature sensor, and an LCD. Worked with the client on requirements, wiring, and enclosure design.",
+    "technologies": [
+      "Arduino Uno R3",
+      "C++",
+      "PIR sensor",
+      "DHT11",
+      "Servo",
+      "LCD",
+      "Fusion 360",
+      "3D printing"
+    ],
+    "role": "Designed the sensor layout and wiring with the client, wrote the firmware, and built the enclosure.",
+    "pageUrl": "/portfolio/temperature-monitoring-box/",
+    "link": "https://github.com/iluvtaho/Automated-temp-monitoring-box",
+    "images": [
+      "/assets/img/temperature-monitoring-box.JPG"
+    ],
+    "featured": false
+  },
+  {
+    "id": "legacy-octocam",
+    "title": "OctoCam",
+    "status": "In progress",
+    "startDate": "Oct 2026",
+    "summary": "A digital camera electronics design project, from system architecture and PCB design to a custom enclosure.",
+    "description": "Developing a digital camera around an ESP32, including the schematic, a redesigned four-layer PCB, component integration, and enclosure planning. The project is being documented through a series of build-log posts.",
+    "technologies": [
+      "ESP32",
+      "KiCad",
+      "PCB design",
+      "Electronics",
+      "Fusion 360",
+      "3D printing"
+    ],
+    "role": "Electronics design, PCB layout, system architecture, and mechanical enclosure planning.",
+    "pageUrl": "/portfolio/octocam/",
+    "link": "",
+    "images": [
+      "/assets/img/octocam/camera-copper-front.png",
+      "/assets/img/octocam/new-pcb-front-3d.png",
+      "/assets/img/octocam/system-architecture.png"
+    ],
+    "featured": false
+  },
+  {
+    "id": "legacy-drill-feed-machine",
+    "title": "Automated Mini Drill-Feed Machine",
+    "status": "In progress",
+    "startDate": "2026",
+    "summary": "An in-progress project exploring a compact automated feed mechanism for a small pillar drill.",
+    "description": "Developing a motorized feed mechanism with a lead screw and stepper motor, using an Arduino-based control system. The project explores mechanical positioning, control inputs, and integration with a repurposed drill.",
+    "technologies": [
+      "Arduino Uno R3",
+      "Stepper motor",
+      "Lead screw",
+      "Mechanical design"
+    ],
+    "role": "Mechanical design and system integration.",
+    "pageUrl": "",
+    "link": "",
+    "images": [],
+    "featured": false
+  }
+]
