@@ -133,7 +133,7 @@ jobs:
             if (!Array.isArray(entries)) throw new Error(file + ' must contain a JSON array.');
             if (entries.some(item => item.id === record.id)) throw new Error('This issue has already been added.');
             entries.unshift(record);
-            fs.writeFileSync(file, JSON.stringify(entries, null, 2) + '\\n');
+            fs.writeFileSync(file, JSON.stringify(entries, null, 2) + String.fromCharCode(10));
 
       - name: Open a pull request for review
         id: cpr
@@ -162,5 +162,5 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
-              body: 'A proposed portfolio update is ready for review: ' + process.env.PULL_REQUEST_URL + '\\n\\nThe public website will update after the pull request is reviewed and merged.'
+              body: 'A proposed portfolio update is ready for review: ' + process.env.PULL_REQUEST_URL + String.fromCharCode(10, 10) + 'The public website will update after the pull request is reviewed and merged.'
             });
