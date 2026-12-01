@@ -6,20 +6,25 @@ body:
     attributes:
       value: |
         Use this form from the dashboard's Manage page. Edit requests need the complete JSON record copied from the dashboard and updated with your changes. Delete requests only need the category and record ID.
-  - type: input
+  - type: dropdown
     id: operation
     attributes:
       label: Operation
-      description: Enter Edit or Delete.
-      placeholder: Edit
+      options:
+        - Edit
+        - Delete
     validations:
       required: true
-  - type: input
+  - type: dropdown
     id: category
     attributes:
       label: Category
-      description: Use projects, experience, education, awards, or updates.
-      placeholder: projects
+      options:
+        - projects
+        - experience
+        - education
+        - awards
+        - updates
     validations:
       required: true
   - type: input
