@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "issue-4",
+    "submittedAt": "2026-12-01T14:35:46.798Z",
+    "sourceIssue": "https://github.com/iluvtaho/iluvtaho.github.io/issues/4",
+    "title": "GIBC V2 Bronze Award General Technical Innovation Track",
+    "issuer": "GIBC V2",
+    "date": "Oct 2026",
+    "context": "Collaborated with 5 of my friends to create Foresight, an Edge-AI Accident Prediction device that predicts falls and other accidents ~1 second before they happen. Designed for a Raspberry Pi 5 and built using Claude as a coding assistant.",
+    "link": ""
+  }
+]
