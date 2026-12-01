@@ -21,25 +21,93 @@
     if (!href) return;
     const link = el("a", "", label || "Open link ↗");
     link.href = href;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+    if (new URL(href).origin !== window.location.origin) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
     parent.append(link);
   };
+
+  function addGallery(parent, images, title) {
+    if (!Array.isArray(images) || !images.length) return;
+    const gallery = el("div", "project-gallery");
+    images.forEach((src, index) => {
+      const href = safeLink(src);
+      if (!href) return;
+      const image = el("img", "project-image");
+      image.src = href;
+      image.alt = (title || "Project") + " image " + (index + 1);
+      image.loading = "lazy";
+      gallery.append(image);
+    });
+    if (gallery.children.length) parent.append(gallery);
+  }
+
+  async function getData(key) {
+    const response = await fetch("/data/" + key + ".json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Unable to load " + key);
+    const entries = await response.json();
+    if (!Array.isArray(entries)) throw new Error("Invalid data format for " + key);
+    return entries;
+  }
+
+  async function loadFeaturedProject() {
+    const container = document.querySelector("[data-featured-project]");
+    if (!container) return;
+    try {
+      const entries = await getData("projects");
+      const item = entries.find(project => project.featured);
+      if (!item) {
+        container.append(el("p", "muted-line", "No project is currently featured."));
+        return;
+      }
+
+      const media = el("div", "panel");
+      if (Array.isArray(item.images) && item.images.length) {
+        const image = el("img", "featured-image");
+        image.src = safeLink(item.images[0]);
+        image.alt = (item.title || "Featured project") + " cover image";
+        image.loading = "lazy";
+        media.append(image);
+        media.append(el("p", "", item.title || "Featured project"));
+      } else {
+        media.append(el("div", "ph", "Featured project"));
+      }
+
+      const detail = el("div", "");
+      detail.append(el("h3", "", item.title || "Featured project"));
+      if (item.summary) detail.append(el("p", "", item.summary));
+      if (Array.isArray(item.metrics) && item.metrics.length) {
+        const stats = el("div", "stats");
+        item.metrics.slice(0, 3).forEach(metric => {
+          const block = el("div", "");
+          block.append(el("b", "", metric.value || ""));
+          block.append(el("span", "", metric.label || ""));
+          stats.append(block);
+        });
+        detail.append(stats);
+      }
+      addLink(detail, item.pageUrl, "Explore the project ↗");
+      if (!item.pageUrl) addLink(detail, item.link, "Project link ↗");
+      container.append(media, detail);
+    } catch (error) {
+      console.warn(error);
+    }
+  }
 
   async function load(key) {
     const container = document.querySelector('[data-content-list="' + key + '"]');
     if (!container) return;
     try {
-      const response = await fetch("/data/" + key + ".json", { cache: "no-store" });
-      if (!response.ok) throw new Error("Unable to load " + key);
-      const entries = await response.json();
-      if (!Array.isArray(entries) || entries.length === 0) return;
+      const entries = await getData(key);
+      if (entries.length === 0) return;
       const section = container.closest(".dynamic-section");
       if (section) section.hidden = false;
 
       entries.forEach((item) => {
         if (key === "projects") {
           const card = el("article", "card dynamic-card");
+          addGallery(card, item.images, item.title);
           card.append(el("h3", "", item.title || "Untitled project"));
           if (item.status) card.append(el("span", "tag", item.status));
           if (item.summary) card.append(el("p", "", item.summary));
@@ -50,7 +118,8 @@
           }
           if (item.role) card.append(el("p", "muted-line", "Contribution: " + item.role));
           if (item.description) card.append(el("p", "dynamic-description", item.description));
-          addLink(card, item.link, "Project link ↗");
+          if (item.pageUrl) addLink(card, item.pageUrl, "Explore project ↗");
+          if (item.link) addLink(card, item.link, "Project link ↗");
           container.append(card);
         } else if (key === "experience") {
           const entry = el("article", "timeline-entry");
@@ -98,5 +167,6 @@
     }
   }
 
+  loadFeaturedProject();
   ["projects", "experience", "education", "awards", "updates"].forEach(load);
 })();
