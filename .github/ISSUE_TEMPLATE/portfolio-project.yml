@@ -97,4 +97,4 @@ body:
       description: Upload cover images, CAD renders, sketches, prototypes, or final-build photos. You can select or drag in multiple images.
     validations:
       required: false
-      accept: ".png,.jpg,.jpeg,.gif,.webp"
+      accept: ".png,.jpg,.jpeg,.gif,.svg,.webp"
