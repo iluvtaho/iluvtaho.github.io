@@ -40,3 +40,19 @@ The public pages read these files at runtime. Text is inserted using DOM text no
 This is a public GitHub Pages site backed by a public repository. Issue-form submissions are public GitHub issues, and pull requests are public. Do not submit private, confidential, or sensitive information.
 
 Only issues opened by the GitHub account `iluvtaho` are processed by the workflow. Other users' issues with the dashboard prefixes are ignored.
+
+## Previewing a side branch before merging
+
+The regular GitHub Pages URL publishes the repository's configured source branch; it does not create a separate website URL for every branch. GitHub Pages supports choosing a publishing branch/folder or publishing through a custom Actions workflow, but a branch preview needs a separate preview deployment setup.
+
+For this static HTML/CSS/JavaScript site, the simplest private-to-your-computer preview is:
+
+1. Clone the repository or open it in GitHub Desktop.
+2. Fetch branches and switch to `feature/portfolio-admin-dashboard`.
+3. Open a terminal in the repository root.
+4. Run `py -m http.server 8000` on Windows (or `python -m http.server 8000` where Python is the command).
+5. Open `http://localhost:8000/` and `http://localhost:8000/admin/`.
+
+This displays the selected branch locally without changing the public site. Stop the server with Ctrl+C.
+
+For a shareable online preview URL on every pull request, a separate preview host such as Cloudflare Pages can create PR preview deployments. That requires connecting the repository and choosing the production branch; it is not currently configured for this GitHub Pages repository.
