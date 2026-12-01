@@ -1,0 +1,44 @@
+name: Edit or delete a portfolio entry
+description: Request an edit or removal of an existing published entry.
+title: "[Portfolio Manage] Change an entry"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form from the dashboard's Manage page. Edit requests need the complete JSON record copied from the dashboard and updated with your changes. Delete requests only need the category and record ID.
+  - type: dropdown
+    id: operation
+    attributes:
+      label: Operation
+      options:
+        - Edit
+        - Delete
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - projects
+        - experience
+        - education
+        - awards
+        - updates
+    validations:
+      required: true
+  - type: input
+    id: record_id
+    attributes:
+      label: Existing record ID
+      placeholder: issue-123
+    validations:
+      required: true
+  - type: textarea
+    id: replacement_json
+    attributes:
+      label: Replacement JSON
+      description: For Edit only, paste the complete record JSON copied from the dashboard and change its fields. Keep the id unchanged.
+      placeholder: Paste the record JSON here.
+    validations:
+      required: false
