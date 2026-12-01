@@ -1,0 +1,166 @@
+name: Process portfolio submissions
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  prepare-update:
+    if: >-
+      github.event.issue.user.login == 'iluvtaho' &&
+      (startsWith(github.event.issue.title, '[Portfolio Project]') ||
+       startsWith(github.event.issue.title, '[Portfolio Experience]') ||
+       startsWith(github.event.issue.title, '[Portfolio Education]') ||
+       startsWith(github.event.issue.title, '[Portfolio Award]') ||
+       startsWith(github.event.issue.title, '[Portfolio Update]'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Add submission to portfolio data
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+
+            function field(label) {
+              const marker = '### ' + label + '\n';
+              const start = body.indexOf(marker);
+              if (start < 0) return '';
+              const valueStart = start + marker.length;
+              const next = body.indexOf('\n### ', valueStart);
+              const raw = body.slice(valueStart, next < 0 ? body.length : next).trim();
+              if (!raw || /^_?No response_?$/i.test(raw)) return '';
+              return raw;
+            }
+
+            const base = {
+              id: 'issue-' + issue.number,
+              submittedAt: new Date().toISOString(),
+              sourceIssue: issue.html_url
+            };
+
+            let file;
+            let record;
+
+            if (issue.title.startsWith('[Portfolio Project]')) {
+              file = 'data/projects.json';
+              const title = field('Project title');
+              const summary = field('Short summary');
+              const description = field('Full description');
+              if (!title || !summary || !description) throw new Error('Project submission is missing a required field.');
+              record = {
+                ...base,
+                title,
+                status: field('Project status'),
+                startDate: field('Start date'),
+                endDate: field('End date'),
+                summary,
+                description,
+                technologies: field('Technologies').split(',').map(x => x.trim()).filter(Boolean),
+                role: field('Your role / contribution'),
+                link: field('Project link')
+              };
+            } else if (issue.title.startsWith('[Portfolio Experience]')) {
+              file = 'data/experience.json';
+              const role = field('Role title');
+              const organization = field('Organization');
+              const description = field('Description');
+              if (!role || !organization || !description) throw new Error('Experience submission is missing a required field.');
+              record = {
+                ...base,
+                role,
+                organization,
+                location: field('Location'),
+                startDate: field('Start date'),
+                endDate: field('End date'),
+                description,
+                link: field('Organization or project link')
+              };
+            } else if (issue.title.startsWith('[Portfolio Education]')) {
+              file = 'data/education.json';
+              const qualification = field('Qualification or course');
+              const institution = field('Institution or awarding body');
+              if (!qualification || !institution) throw new Error('Education submission is missing a required field.');
+              record = {
+                ...base,
+                qualification,
+                institution,
+                date: field('Date or expected completion'),
+                details: field('Details')
+              };
+            } else if (issue.title.startsWith('[Portfolio Award]')) {
+              file = 'data/awards.json';
+              const title = field('Award or recognition');
+              const issuer = field('Issuer');
+              const contextText = field('Context');
+              if (!title || !issuer || !contextText) throw new Error('Award submission is missing a required field.');
+              record = {
+                ...base,
+                title,
+                issuer,
+                date: field('Date received'),
+                context: contextText,
+                link: field('Certificate or announcement link')
+              };
+            } else {
+              file = 'data/updates.json';
+              const title = field('Post title');
+              const url = field('LinkedIn post URL');
+              const excerpt = field('Short summary');
+              if (!title || !url || !excerpt) throw new Error('LinkedIn update is missing a required field.');
+              if (!/^https:\/\/(www\.)?linkedin\.com\//i.test(url)) throw new Error('The post URL must be a LinkedIn HTTPS URL.');
+              record = {
+                ...base,
+                title,
+                date: field('Post date'),
+                url,
+                excerpt
+              };
+            }
+
+            const entries = JSON.parse(fs.readFileSync(file, 'utf8'));
+            if (!Array.isArray(entries)) throw new Error(file + ' must contain a JSON array.');
+            if (entries.some(item => item.id === record.id)) throw new Error('This issue has already been added.');
+            entries.unshift(record);
+            fs.writeFileSync(file, JSON.stringify(entries, null, 2) + '\\n');
+
+      - name: Open a pull request for review
+        id: cpr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: portfolio/submission-${{ github.event.issue.number }}
+          delete-branch: true
+          commit-message: "Add portfolio submission #${{ github.event.issue.number }}"
+          title: "Portfolio update: submission #${{ github.event.issue.number }}"
+          body: |
+            This pull request adds a portfolio entry submitted through the admin dashboard.
+
+            Source submission: #${{ github.event.issue.number }}
+
+            Please review the content before merging.
+
+      - name: Link the pull request to the submission
+        if: steps.cpr.outputs.pull-request-url != ''
+        uses: actions/github-script@v7
+        env:
+          PULL_REQUEST_URL: ${{ steps.cpr.outputs.pull-request-url }}
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: 'A proposed portfolio update is ready for review: ' + process.env.PULL_REQUEST_URL + '\\n\\nThe public website will update after the pull request is reviewed and merged.'
+            });
