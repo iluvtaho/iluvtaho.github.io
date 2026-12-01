@@ -40,6 +40,19 @@
       entries.forEach((item) => {
         if (key === "projects") {
           const card = el("article", "card dynamic-card");
+          if (Array.isArray(item.images) && item.images.length) {
+            const gallery = el("div", "project-gallery");
+            item.images.forEach((src, index) => {
+              const href = safeLink(src);
+              if (!href) return;
+              const image = el("img", "project-image");
+              image.src = href;
+              image.alt = (item.title || "Project") + " image " + (index + 1);
+              image.loading = "lazy";
+              gallery.append(image);
+            });
+            if (gallery.children.length) card.append(gallery);
+          }
           card.append(el("h3", "", item.title || "Untitled project"));
           if (item.status) card.append(el("span", "tag", item.status));
           if (item.summary) card.append(el("p", "", item.summary));
