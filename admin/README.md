@@ -48,7 +48,7 @@ The regular GitHub Pages URL publishes the repository's configured source branch
 For this static HTML/CSS/JavaScript site, the simplest private-to-your-computer preview is:
 
 1. Clone the repository or open it in GitHub Desktop.
-2. Fetch branches and switch to `feature/portfolio-admin-dashboard`.
+2. Fetch branches and switch to `feature/portfolio-admin-v2`.
 3. Open a terminal in the repository root.
 4. Run `py -m http.server 8000` on Windows (or `python -m http.server 8000` where Python is the command).
 5. Open `http://localhost:8000/` and `http://localhost:8000/admin/`.
