@@ -1,0 +1,36 @@
+name: Add a LinkedIn update
+description: Add a LinkedIn post link and a short summary to your portfolio.
+title: "[Portfolio Update] New LinkedIn post"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This adds a link to a LinkedIn post on your public portfolio. It does not publish anything to LinkedIn.
+  - type: input
+    id: post_title
+    attributes:
+      label: Post title
+      placeholder: e.g. Research abstract accepted at IYRC 2027
+    validations:
+      required: true
+  - type: input
+    id: post_date
+    attributes:
+      label: Post date
+      placeholder: e.g. Dec 1, 2026
+    validations:
+      required: false
+  - type: input
+    id: post_url
+    attributes:
+      label: LinkedIn post URL
+      placeholder: https://www.linkedin.com/posts/...
+    validations:
+      required: true
+  - type: textarea
+    id: excerpt
+    attributes:
+      label: Short summary
+      description: A short description to show beside the link.
+    validations:
+      required: true

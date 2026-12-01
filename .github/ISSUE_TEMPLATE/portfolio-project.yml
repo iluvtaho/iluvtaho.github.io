@@ -1,0 +1,75 @@
+name: Add a project
+description: Submit a project to your portfolio.
+title: "[Portfolio Project] New entry"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form creates a proposed portfolio update. Only submissions made from the portfolio owner's GitHub account are processed.
+  - type: input
+    id: project_title
+    attributes:
+      label: Project title
+      placeholder: e.g. Nomad-3M
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Project status
+      options:
+        - In progress
+        - Completed
+        - On hold
+    validations:
+      required: true
+  - type: input
+    id: start_date
+    attributes:
+      label: Start date
+      placeholder: e.g. Dec 2026
+    validations:
+      required: false
+  - type: input
+    id: end_date
+    attributes:
+      label: End date
+      placeholder: e.g. Mar 2027 (leave blank if ongoing)
+    validations:
+      required: false
+  - type: textarea
+    id: summary
+    attributes:
+      label: Short summary
+      description: One or two sentences for the project card.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Full description
+      description: Explain the purpose, how it works, and what you contributed. Markdown is supported.
+    validations:
+      required: true
+  - type: input
+    id: technologies
+    attributes:
+      label: Technologies
+      description: Separate items with commas.
+      placeholder: ESP32, C++, Fusion 360
+    validations:
+      required: false
+  - type: textarea
+    id: role
+    attributes:
+      label: Your role / contribution
+      description: Describe your personal contribution.
+    validations:
+      required: false
+  - type: input
+    id: project_link
+    attributes:
+      label: Project link
+      description: Optional GitHub repository, demo, or project page URL.
+    validations:
+      required: false

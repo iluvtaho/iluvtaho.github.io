@@ -52,3 +52,20 @@ a.card:hover{border-color:var(--ac);text-decoration:none}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;border-top:1px solid var(--line);padding:1.5rem 0;color:var(--mut)}
 footer{margin-top:4rem}footer .foot+.foot{border:0;padding-top:0;font-size:.9rem}
 @media(max-width:760px){.hero,.feat,.two{grid-template-columns:1fr}.row,.spec div,.tl>div{grid-template-columns:1fr;gap:.25rem}}
+
+/* Portfolio admin and dynamic content */
+.dynamic-section[hidden]{display:none}
+.dynamic-list{display:grid;gap:1rem}
+.dynamic-card{height:100%}
+.dynamic-description{white-space:pre-line}
+.timeline-entry{display:grid;grid-template-columns:9rem 1fr;gap:1.5rem;padding:1rem 0;border-top:1px solid var(--line)}
+.timeline-entry h3{margin:0;font-size:1.15rem;font-weight:500}
+.timeline-entry p{margin:.25rem 0;color:var(--mut);white-space:pre-line}
+.timeline-entry .muted-line{display:block;color:var(--mut);font-size:.92rem}
+.muted-line{color:var(--mut);font-size:.9rem;display:block;margin:.35rem 0}
+.tag{display:inline-block;background:var(--panel);color:var(--mut);padding:.15rem .5rem;border-radius:2rem;font-size:.78rem;margin:.2rem 0 .5rem}
+.admin-note{margin-bottom:2rem}
+.admin-note p{margin:.5rem 0;color:var(--mut)}
+.admin-grid{margin-bottom:3rem}
+.admin-grid .card{min-height:10rem}
+@media(max-width:760px){.timeline-entry{grid-template-columns:1fr;gap:.25rem}}

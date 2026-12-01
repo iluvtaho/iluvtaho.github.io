@@ -1,0 +1,55 @@
+name: Add experience
+description: Add a role, leadership position, internship, or volunteering experience.
+title: "[Portfolio Experience] New entry"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form creates a proposed portfolio update. Only submissions made from the portfolio owner's GitHub account are processed.
+  - type: input
+    id: role_title
+    attributes:
+      label: Role title
+      placeholder: e.g. Science Lead
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: Organization
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      placeholder: e.g. Remote, Doha, Qatar
+    validations:
+      required: false
+  - type: input
+    id: start_date
+    attributes:
+      label: Start date
+      placeholder: e.g. Nov 2026
+    validations:
+      required: false
+  - type: input
+    id: end_date
+    attributes:
+      label: End date
+      placeholder: e.g. Jan 2027 or Present
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the organization, your responsibilities, and outcomes.
+    validations:
+      required: true
+  - type: input
+    id: experience_link
+    attributes:
+      label: Organization or project link
+    validations:
+      required: false

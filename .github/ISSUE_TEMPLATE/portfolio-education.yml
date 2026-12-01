@@ -1,0 +1,35 @@
+name: Add education
+description: Add a qualification, course, or academic achievement.
+title: "[Portfolio Education] New entry"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form creates a proposed portfolio update. Only submissions made from the portfolio owner's GitHub account are processed.
+  - type: input
+    id: qualification
+    attributes:
+      label: Qualification or course
+      placeholder: e.g. Pearson Edexcel International A Level Mathematics
+    validations:
+      required: true
+  - type: input
+    id: institution
+    attributes:
+      label: Institution or awarding body
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date or expected completion
+      placeholder: e.g. 2027
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Include subjects, grades, modules, or relevant context.
+    validations:
+      required: false

@@ -1,0 +1,40 @@
+name: Add an award
+description: Add an award, certificate, or recognition.
+title: "[Portfolio Award] New entry"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form creates a proposed portfolio update. Only submissions made from the portfolio owner's GitHub account are processed.
+  - type: input
+    id: award_title
+    attributes:
+      label: Award or recognition
+    validations:
+      required: true
+  - type: input
+    id: issuer
+    attributes:
+      label: Issuer
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date received
+      placeholder: e.g. Nov 2026
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Explain what the award recognizes and include any relevant results.
+    validations:
+      required: true
+  - type: input
+    id: credential_link
+    attributes:
+      label: Certificate or announcement link
+    validations:
+      required: false
