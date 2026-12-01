@@ -112,6 +112,8 @@ jobs:
                 technologies: field('Technologies').split(',').map(x => x.trim()).filter(Boolean),
                 role: field('Your role / contribution'),
                 link: field('Project link'),
+                pageUrl: field('Existing project page URL'),
+                featured: field('Feature on homepage').trim() === 'Yes',
                 images: (field('Project images').match(/https?:\/\/[^)\s]+/g) || []).map(url => url.replace(/[)\]]+$/, ''))
               };
             } else if (issue.title.startsWith('[Portfolio Experience]')) {
