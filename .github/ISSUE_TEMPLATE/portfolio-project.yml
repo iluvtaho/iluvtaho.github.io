@@ -73,3 +73,11 @@ body:
       description: Optional GitHub repository, demo, or project page URL.
     validations:
       required: false
+  - type: upload
+    id: project_images
+    attributes:
+      label: Project images
+      description: Upload cover images, CAD renders, sketches, prototypes, or final-build photos. You can select or drag in multiple images.
+    validations:
+      required: false
+      accept: ".png,.jpg,.jpeg,.gif,.webp"
