@@ -1,5 +1,17 @@
 [
   {
+    "id": "issue-2",
+    "submittedAt": "2026-12-01T14:13:45.133Z",
+    "sourceIssue": "https://github.com/iluvtaho/iluvtaho.github.io/issues/2",
+    "role": "Science Lead",
+    "organization": "1gnition",
+    "location": "Doha, Qatar",
+    "startDate": "Nov 2026",
+    "endDate": "Present",
+    "description": "Led the scientific development and validation of IGNIS, a publicly accessible scientific intelligence platform designed to help researchers and spacecraft engineers interpret NASA microgravity combustion experiments and assess their applicability to spacecraft fire-safety research.",
+    "link": ""
+  },
+  {
     "id": "legacy-big-appletunities-research-manager",
     "role": "Research Manager",
     "organization": "Big Appletunities",
@@ -34,17 +46,5 @@
     "startDate": "Aug 2026",
     "endDate": "Aug 2026",
     "description": "Shadowed teams at GE Aerospace Qatar and learned about engineering, safety practices, and aviation careers."
-  },
-  {
-    "id": "issue-2",
-    "submittedAt": "2026-12-01T14:13:45.133Z",
-    "sourceIssue": "https://github.com/iluvtaho/iluvtaho.github.io/issues/2",
-    "role": "Science Lead",
-    "organization": "1gnition",
-    "location": "Doha, Qatar",
-    "startDate": "Nov 2026",
-    "endDate": "Present",
-    "description": "Led the scientific development and validation of IGNIS, a publicly accessible scientific intelligence platform designed to help researchers and spacecraft engineers interpret NASA microgravity combustion experiments and assess their applicability to spacecraft fire-safety research.",
-    "link": ""
   }
 ]
