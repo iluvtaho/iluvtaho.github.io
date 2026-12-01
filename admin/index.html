@@ -25,10 +25,14 @@
     <a class="card" href="https://github.com/iluvtaho/iluvtaho.github.io/issues/new?template=portfolio-update.yml"><h3>＋ Add a LinkedIn update</h3><p>Link to a post with a short summary. This does not publish to LinkedIn.</p><span>Open update form ↗</span></a>
     <a class="card" href="https://github.com/iluvtaho/iluvtaho.github.io/pulls"><h3>Review pending changes</h3><p>Check the proposed portfolio updates before they go live.</p><span>View pull requests ↗</span></a>
   </div>
+  <div class="sec"><h2>Manage published entries</h2><span id="manage-count" class="date">Loading...</span></div>
+  <div class="panel admin-note"><p>These are entries stored in the dashboard-managed JSON files. To edit an entry, copy its full JSON, open Edit / delete, choose Edit, select its category, enter its ID, and paste the JSON after making your changes. To delete, select Delete and provide the category and ID. Both actions create a pull request for review.</p><p>Older pages and project entries that were hard-coded before this dashboard was added are not yet included in this manager.</p></div>
+  <div id="manage-records" aria-live="polite"></div>
   <div class="sec"><h2>Submission history</h2></div>
   <p>View your submitted forms and their processing status in the repository's <a href="https://github.com/iluvtaho/iluvtaho.github.io/issues">Issues</a> tab.</p>
   <p><a href="/">← Back to the public website</a></p>
 </main>
 <footer class="wrap"><div class="foot"><span>Authenticated submissions; public content only.</span><a href="https://github.com/iluvtaho/iluvtaho.github.io">Repository ↗</a></div></footer>
+<script src="/assets/js/admin-manage.js" defer></script>
 </body>
 </html>
