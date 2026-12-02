@@ -15,7 +15,7 @@
 <header class="wrap"><div class="bar"><a class="brand" href="/"><span>[jc]</span>Jared Caldo</a><nav><a href="/">Home</a><a href="/about/">About</a><a href="/portfolio/">Portfolio</a><a href="/blog/">Blog</a></nav></div></header>
 <main class="wrap">
   <div class="head"><h1>Portfolio dashboard.</h1><p class="lead">Add a project, experience, qualification, award, or LinkedIn update without editing website code.</p></div>
-  <div class="panel admin-note"><strong>How this works</strong><p>Choose a form below. GitHub will ask you to sign in, then create a submission. An automated check prepares a pull request; review it before merging. Your public website changes only after the pull request is merged and Pages finishes deploying.</p><p><strong>Privacy:</strong> submissions are GitHub issues in this public repository. Do not enter private information or anything you would not want publicly visible.</p><p><strong>One-time setup:</strong> in the repository, open Settings → Actions → General and enable “Allow GitHub Actions to create and approve pull requests” under Workflow permissions. The automated pull-request step needs this permission.</p></div>
+  <div class="panel admin-note"><strong>How this works</strong><p>Choose a form below. GitHub will ask you to sign in, then create a submission. An automated check prepares a pull request; review it before merging. Your public website changes only after the pull request is merged and Pages finishes deploying.</p><p><strong>Privacy:</strong> submissions are GitHub issues in this public repository. Do not enter private information or anything you would not want publicly visible.</p><p><strong>Workflow status:</strong> the repository has already created review pull requests successfully. Keep “Allow GitHub Actions to create and approve pull requests” enabled under Settings → Actions → General → Workflow permissions.</p></div>
   <div class="sec"><h2>Add to your portfolio</h2></div>
   <div class="cols admin-grid">
     <a class="card" href="https://github.com/iluvtaho/iluvtaho.github.io/issues/new?template=portfolio-project.yml"><h3>＋ Add a project</h3><p>Engineering builds, research projects, prototypes, and design work.</p><span>Open project form ↗</span></a>
@@ -25,10 +25,16 @@
     <a class="card" href="https://github.com/iluvtaho/iluvtaho.github.io/issues/new?template=portfolio-update.yml"><h3>＋ Add a LinkedIn update</h3><p>Link to a post with a short summary. This does not publish to LinkedIn.</p><span>Open update form ↗</span></a>
     <a class="card" href="https://github.com/iluvtaho/iluvtaho.github.io/pulls"><h3>Review pending changes</h3><p>Check the proposed portfolio updates before they go live.</p><span>View pull requests ↗</span></a>
   </div>
+  <div class="sec"><h2>Manage published entries</h2><span id="manage-count" class="date">Loading...</span></div>
+  <div class="panel admin-note"><p>These are entries stored in the dashboard-managed JSON files. To edit an entry, copy its full JSON, open Edit / delete, choose Edit, select its category, enter its ID, and paste the JSON after making your changes. To delete, select Delete and provide the category and ID. Both actions create a pull request for review.</p><p>Project cards, the homepage featured project, experience, education, and awards are managed here. The longer individual project detail pages and blog articles remain separate static pages for now.</p></div>
+  <div id="manage-records" aria-live="polite"></div>
+  <div class="sec"><h2>Preview before publishing</h2></div>
+  <div class="panel admin-note"><p>GitHub Pages publishes the configured source branch, currently <strong>main</strong>. A feature branch does not automatically receive its own public website URL. To preview this branch locally, switch to the branch in GitHub Desktop, open a terminal in the repository folder, run <code>py -m http.server 8000</code>, then visit <code>http://localhost:8000/</code>. See the dashboard README for full steps.</p></div>
   <div class="sec"><h2>Submission history</h2></div>
   <p>View your submitted forms and their processing status in the repository's <a href="https://github.com/iluvtaho/iluvtaho.github.io/issues">Issues</a> tab.</p>
   <p><a href="/">← Back to the public website</a></p>
 </main>
 <footer class="wrap"><div class="foot"><span>Authenticated submissions; public content only.</span><a href="https://github.com/iluvtaho/iluvtaho.github.io">Repository ↗</a></div></footer>
+<script src="/assets/js/admin-manage.js" defer></script>
 </body>
 </html>

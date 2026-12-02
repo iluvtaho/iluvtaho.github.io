@@ -70,6 +70,31 @@ body:
     id: project_link
     attributes:
       label: Project link
-      description: Optional GitHub repository, demo, or project page URL.
+      description: Optional GitHub repository, demo, or external project URL.
     validations:
       required: false
+  - type: input
+    id: project_page_url
+    attributes:
+      label: Existing project page URL
+      description: Optional internal page path, e.g. /portfolio/my-project/ if you already have a detail page.
+    validations:
+      required: false
+  - type: dropdown
+    id: featured
+    attributes:
+      label: Feature on homepage
+      options:
+        - Yes
+        - No
+      default: 1
+    validations:
+      required: false
+  - type: upload
+    id: project_images
+    attributes:
+      label: Project images
+      description: Upload cover images, CAD renders, sketches, prototypes, or final-build photos. You can select or drag in multiple images.
+    validations:
+      required: false
+      accept: ".png,.jpg,.jpeg,.gif,.svg,.webp"

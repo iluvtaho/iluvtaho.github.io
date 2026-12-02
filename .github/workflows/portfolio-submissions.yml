@@ -17,7 +17,8 @@ jobs:
        startsWith(github.event.issue.title, '[Portfolio Experience]') ||
        startsWith(github.event.issue.title, '[Portfolio Education]') ||
        startsWith(github.event.issue.title, '[Portfolio Award]') ||
-       startsWith(github.event.issue.title, '[Portfolio Update]'))
+       startsWith(github.event.issue.title, '[Portfolio Update]') ||
+       startsWith(github.event.issue.title, '[Portfolio Manage]'))
     runs-on: ubuntu-latest
     steps:
       - name: Check out the site
@@ -53,7 +54,48 @@ jobs:
             let file;
             let record;
 
-            if (issue.title.startsWith('[Portfolio Project]')) {
+            if (issue.title.startsWith('[Portfolio Manage]')) {
+              const category = field('Category').toLowerCase();
+              const operation = field('Operation').toLowerCase();
+              const recordId = field('Existing record ID');
+              const allowedFiles = {
+                projects: 'data/projects.json',
+                experience: 'data/experience.json',
+                education: 'data/education.json',
+                awards: 'data/awards.json',
+                updates: 'data/updates.json'
+              };
+              file = allowedFiles[category];
+              if (!file) throw new Error('Unknown portfolio category.');
+              if (!['edit', 'delete'].includes(operation)) throw new Error('Operation must be Edit or Delete.');
+              if (!recordId) throw new Error('Existing record ID is required.');
+
+              const entries = JSON.parse(fs.readFileSync(file, 'utf8'));
+              if (!Array.isArray(entries)) throw new Error(file + ' must contain a JSON array.');
+              const index = entries.findIndex(item => item.id === recordId);
+              if (index < 0) throw new Error('No matching record was found. Check the ID and category.');
+
+              if (operation === 'delete') {
+                entries.splice(index, 1);
+              } else {
+                let replacement;
+                try {
+                  replacement = JSON.parse(field('Replacement JSON'));
+                } catch {
+                  throw new Error('Replacement JSON is missing or invalid.');
+                }
+                if (!replacement || Array.isArray(replacement) || typeof replacement !== 'object') {
+                  throw new Error('Replacement JSON must be a single object.');
+                }
+                if (replacement.id !== recordId) throw new Error('The replacement record ID must match the selected record.');
+                replacement.submittedAt = entries[index].submittedAt || replacement.submittedAt || new Date().toISOString();
+                replacement.sourceIssue = entries[index].sourceIssue || replacement.sourceIssue || '';
+                replacement.updatedAt = new Date().toISOString();
+                entries[index] = replacement;
+              }
+
+              fs.writeFileSync(file, JSON.stringify(entries, null, 2) + String.fromCharCode(10));
+            } else if (issue.title.startsWith('[Portfolio Project]')) {
               file = 'data/projects.json';
               const title = field('Project title');
               const summary = field('Short summary');
@@ -69,7 +111,10 @@ jobs:
                 description,
                 technologies: field('Technologies').split(',').map(x => x.trim()).filter(Boolean),
                 role: field('Your role / contribution'),
-                link: field('Project link')
+                link: field('Project link'),
+                pageUrl: field('Existing project page URL'),
+                featured: field('Feature on homepage').trim() === 'Yes',
+                images: (field('Project images').match(/https?:\/\/[^)\s]+/g) || []).map(url => url.replace(/[)\]]+$/, ''))
               };
             } else if (issue.title.startsWith('[Portfolio Experience]')) {
               file = 'data/experience.json';
@@ -129,11 +174,13 @@ jobs:
               };
             }
 
-            const entries = JSON.parse(fs.readFileSync(file, 'utf8'));
-            if (!Array.isArray(entries)) throw new Error(file + ' must contain a JSON array.');
-            if (entries.some(item => item.id === record.id)) throw new Error('This issue has already been added.');
-            entries.unshift(record);
-            fs.writeFileSync(file, JSON.stringify(entries, null, 2) + String.fromCharCode(10));
+            if (!issue.title.startsWith('[Portfolio Manage]')) {
+              const entries = JSON.parse(fs.readFileSync(file, 'utf8'));
+              if (!Array.isArray(entries)) throw new Error(file + ' must contain a JSON array.');
+              if (entries.some(item => item.id === record.id)) throw new Error('This issue has already been added.');
+              entries.unshift(record);
+              fs.writeFileSync(file, JSON.stringify(entries, null, 2) + String.fromCharCode(10));
+            }
 
       - name: Open a pull request for review
         id: cpr

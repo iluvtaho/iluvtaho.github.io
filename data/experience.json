@@ -10,5 +10,41 @@
     "endDate": "Present",
     "description": "Led the scientific development and validation of IGNIS, a publicly accessible scientific intelligence platform designed to help researchers and spacecraft engineers interpret NASA microgravity combustion experiments and assess their applicability to spacecraft fire-safety research.",
     "link": ""
+  },
+  {
+    "id": "legacy-big-appletunities-research-manager",
+    "role": "Research Manager",
+    "organization": "Big Appletunities",
+    "location": "Remote",
+    "startDate": "Aug 2026",
+    "endDate": "Present",
+    "description": "Review opportunities submitted by a team of researchers for accuracy, relevance, and clarity; provide feedback and coordinate the research workflow."
+  },
+  {
+    "id": "legacy-big-appletunities-opportunity-researcher",
+    "role": "Opportunity Researcher",
+    "organization": "Big Appletunities",
+    "location": "Remote",
+    "startDate": "Feb 2026",
+    "endDate": "Aug 2026",
+    "description": "Researched and published 60+ scholarships, competitions, and internships for an audience of approximately 38,000 Instagram followers."
+  },
+  {
+    "id": "legacy-rtf-basketball-coach",
+    "role": "Assistant Basketball Coach",
+    "organization": "RTF Basketball",
+    "location": "Doha, Qatar",
+    "startDate": "Jul 2026",
+    "endDate": "Oct 2026",
+    "description": "Co-led weekly U10 training sessions, focusing on basketball fundamentals and providing individualized feedback."
+  },
+  {
+    "id": "legacy-ge-aerospace-jetsetters",
+    "role": "Program Participant",
+    "organization": "GE Aerospace Jetsetters",
+    "location": "Doha, Qatar",
+    "startDate": "Aug 2026",
+    "endDate": "Aug 2026",
+    "description": "Shadowed teams at GE Aerospace Qatar and learned about engineering, safety practices, and aviation careers."
   }
 ]
