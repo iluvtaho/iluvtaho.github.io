@@ -1,10 +1,50 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jared Caldo | Build to break</title><meta name="description" content="Jared Caldo builds embedded systems, robots, and machines from scratch."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="/assets/css/style.css"></head>
-<body><header class="wrap"><div class="bar"><a class="brand" href="/"><span>[jc]</span>Jared Caldo</a><nav><a href="/" aria-current="page">Home</a><a href="/about/">About</a><a href="/portfolio/">Portfolio</a><a href="/blog/">Blog</a><a href="mailto:jaredcaldo@proton.me">Let's talk ↗</a></nav></div></header>
-<main class="wrap">
-<div class="hero"><div><h1 class="big">Build to break.</h1><p class="lead">I'm Jared, an aspiring mechatronics engineer in Doha. I build embedded systems, robots, and machines from scratch to learn how they work through building and breaking.</p>
-<a class="btn" href="/portfolio/">Explore my work ↗</a><a href="/about/">A little about me →</a></div>
-<div class="side"><b>My default approach</b>Understand the requirements. Keep it simple. Break it and learn.<br><br><span class="now">Currently building OctoCam</span></div></div>
-<div class="sec"><h2>Featured work</h2><a href="/portfolio/">All projects →</a></div><div class="feat" data-featured-project></div><div class="sec"><h2>From the blog</h2><a href="/blog/">All writing →</a></div><a class="row" href="/blog/minesweeper-power-problem/"><span class="date">Oct 27, 2026</span><span><strong>Why my minesweeper robot kept failing</strong><small>AA batteries, stall current, and the hardware fix that beat my code. 2 min read.</small></span><span>↗</span></a><section class="dynamic-section" hidden><div class="sec"><h2>Latest updates</h2><a href="/blog/">All updates →</a></div><div class="dynamic-list" data-content-list="updates"></div></section></main>
-<script src="/assets/js/portfolio-data.js" defer></script>
-<footer class="wrap"><div class="foot"><span>Have an interesting problem? I'd love to hear about it.</span><a href="mailto:jaredcaldo@proton.me">jaredcaldo@proton.me ↗</a></div><div class="foot"><span>© 2026 Jared Caldo. Built to break.</span><span><a href="https://github.com/iluvtaho">GitHub ↗</a> &nbsp; <a href="https://www.linkedin.com/in/jared-caldo-1086653a9">LinkedIn ↗</a></span></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jared Caldo builds embedded systems, robots, and machines from scratch." />
+  <title>Jared Caldo — Build to break</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body class="home-page">
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href="/"><b>JC</b><span>Mechatronics / Robotics</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="/portfolio/">Projects</a><a href="/blog/">Build Log</a><a href="/about/">About</a><a href="#contact">Contact</a>
+      </nav>
+      <span class="edition">Portfolio / 2026</span>
+    </header>
+    <main>
+      <section class="hero manual-panel">
+        <div class="mecha-layer mecha-home" aria-hidden="true"><img src="/assets/img/mecha-home.webp" alt="" /></div>
+        <div class="hero-copy">
+          <p class="micro-label line-label">Aspiring mechatronics engineer / Doha, Qatar</p>
+          <h1>Build to<br />break<span class="outline-word">.</span></h1>
+          <p class="hero-intro">I'm Jared. I build embedded systems, robots, and machines from scratch to learn how they work through building and breaking.</p>
+          <a class="arrow-link" href="/portfolio/">Explore my work <span aria-hidden="true">→</span></a>
+        </div>
+        <svg class="drill-mark" viewBox="0 0 400 400" fill="none" aria-hidden="true"><path class="draw-line" d="M203 37c-61 0-114 42-129 101-19 73 24 147 97 166 59 15 119-19 134-78 12-47-16-95-63-107-38-10-77 13-87 51-8 31 11 62 42 70 25 6 50-9 56-34 5-20-7-40-27-45-16-4-32 6-36 22-3 13 5 26 18 29"/><path class="draw-line delay" d="M208 212 359 363m-64-63 28-28m-5 51 28-28"/><circle cx="208" cy="212" r="8" fill="currentColor"/></svg>
+        <span class="vertical-note note-left">Build / Test / Iterate</span><span class="vertical-note note-right">Scale / Actual</span>
+      </section>
+      <section class="section work-preview">
+        <header class="section-heading"><div><span class="micro-label">Selected work</span><h2>Project Kits</h2></div><p>A working set of machines, products, and experiments. Select a part to inspect its build notes.</p></header>
+        <div class="runner-sheet"><div class="runner-meta"><b>Runner A</b><span>Selected assemblies</span></div><div class="part-grid" data-home-runner></div><div class="runner-meta runner-bottom"><span>PS / ABS / Code</span><span>Do not remove parts before use</span></div></div>
+      </section>
+      <section class="profile">
+        <div><span class="micro-label">Builder profile</span><h2>Form follows the way it's made.</h2><p class="indented-copy">I like starting with a concept or skill I want to understand, studying how existing designs work, and then building my own version or improving specific aspects. My process is hands-on and prototype-led: understand the constraints, build the smallest honest version, then make every revision count.</p><a class="arrow-link" href="/about/">More about me <span>→</span></a></div>
+        <div class="spec-frame"><header><b>Technical specification</b><span>Sheet JC-01</span></header><dl><div><dt>Focus</dt><dd>Robotics / physical systems</dd></div><div><dt>Methods</dt><dd>CAD / prototypes / code</dd></div><div><dt>Tools</dt><dd>Fusion 360 / C++ / Python</dd></div><div><dt>Status</dt><dd>Student / independent builder</dd></div></dl><p class="caution"><i></i>Measure twice. Build once. Document everything.</p></div>
+      </section>
+      <section class="section featured-section"><header class="section-heading"><div><span class="micro-label">Current assembly</span><h2>Featured Project</h2></div><p>The project currently selected for a closer look.</p></header><div class="feat" data-featured-project></div></section>
+      <section class="section home-log-preview"><header class="section-heading"><div><span class="micro-label">Workshop notes</span><h2>Latest Build Log</h2></div><p>Design decisions, PCB revisions, troubleshooting, and lessons from the bench.</p></header><a class="log-entry home-log-link" href="/blog/octocam-enclosure-sketches/"><div class="log-date"><b>29</b><span>NOV<br/>2026</span></div><div><p class="micro-label">OctoCam / Enclosure</p><h2>Simplifying OctoCam's design</h2><p>Cutting features, sketching the enclosure, and planning slip-on joints for 3D printing.</p><span class="arrow-link">Read field note →</span></div></a><p><a class="arrow-link" href="/blog/">Open full build log <span>→</span></a></p></section>
+      <section class="dynamic-section home-updates" hidden><header class="section-heading"><div><span class="micro-label">Elsewhere</span><h2>Latest Updates</h2></div></header><div class="dynamic-list" data-content-list="updates"></div></section>
+      <section class="contact" id="contact"><b class="round-code">JC / 05</b><div><span class="micro-label">Start a build</span><h2>Have an interesting problem that needs making?</h2></div><a class="arrow-link" href="mailto:jaredcaldo@proton.me">jaredcaldo@proton.me <span>→</span></a></section>
+    </main>
+    <footer><span>Designed and built with care</span><span>© 2026 Jared Caldo</span><a href="/">Return to top ↑</a></footer>
+  </div>
+  <script src="/assets/js/portfolio-data.js" defer></script>
+</body>
+</html>
