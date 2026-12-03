@@ -22,3 +22,164 @@ h1{margin:0;font-size:clamp(58px,7.5vw,118px);font-weight:500;line-height:.82;le
 @media(max-width:950px){.profile{grid-template-columns:1fr;gap:50px}.project-body{grid-template-columns:1fr}.project-body details{grid-column:auto}.feat{grid-template-columns:1fr}.wrap .two{grid-template-columns:1fr}.wrap{padding:0 22px}.project-catalogue .project-body{grid-template-columns:1fr}}
 @media(max-width:700px){.site-shell{padding:0 16px}.topbar{grid-template-columns:1fr auto;gap:8px}.topbar nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.edition{display:none}.hero{min-height:570px}.hero-copy{width:100%;padding:85px 26px 55px}.drill-mark{top:15px;right:6%;width:32vw;opacity:.7}.section{padding:75px 0}.section-heading{grid-template-columns:1fr;gap:20px;margin-bottom:34px}.runner-sheet{padding:25px 18px;border-width:4px}.part-grid{grid-template-columns:1fr;gap:20px}.part{min-height:95px;grid-template-columns:36px 1fr 20px;gap:12px;padding:14px}.part>small{display:none}.part-code{width:34px;height:34px}.part:before,.part:after{width:18px}.profile{padding:70px 20px}.indented-copy,.profile .arrow-link{padding-left:0;margin-left:0}.profile h2,.contact h2{font-size:42px}.spec-frame dl div{grid-template-columns:95px 1fr}.spec-frame dt,.spec-frame dd{padding:13px 12px}.contact{grid-template-columns:1fr;gap:28px;padding:65px 20px}.contact>a{grid-column:1}footer{grid-template-columns:1fr auto}footer>span:nth-child(2){display:none}.page-hero{min-height:500px;padding:65px 27px}.page-hero h1{font-size:68px}.sheet-stamp{top:25px;right:25px}.project-manual>header{grid-template-columns:48px 1fr;gap:14px;padding:30px 10px}.project-status{display:none}.project-body{padding:0 10px 36px 72px}.log-layout{grid-template-columns:1fr;padding:65px 8px 85px}.log-layout aside{flex-direction:row;flex-wrap:wrap;gap:16px}.log-entry{grid-template-columns:1fr;gap:18px;padding-right:0}.entry-code{right:0}.wrap{padding:0 16px}.wrap .bar{align-items:flex-start}.wrap .bar nav{gap:12px}.wrap .head{padding:45px 0 28px}.wrap .spec div,.wrap .timeline-entry,.wrap .row{grid-template-columns:1fr;gap:8px}.admin-record{flex-direction:column}.project-catalogue{padding:55px 0}.project-body{padding-left:0}.method-grid>.part:nth-child(3){grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.draw-line{stroke-dashoffset:0}}
+
+
+/* -------------------------------------------------------------------------
+   Figma fidelity restoration
+   These rules reinstate the original export's page motion and mecha layers.
+   Keep the fixed page watermark and the independent hero artwork separate.
+   ------------------------------------------------------------------------- */
+
+:root {
+  --paper: #eef1f4;
+  --ink: #1b2430;
+  --muted: #606975;
+  --line: rgba(27, 36, 48, 0.3);
+  --faint: rgba(27, 36, 48, 0.07);
+}
+
+body {
+  position: relative;
+  background: var(--paper);
+  font-family: "Inter", sans-serif;
+}
+
+body::before {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: var(--ink);
+  content: "";
+  pointer-events: none;
+  transform-origin: top;
+  animation: page-curtain 720ms cubic-bezier(.76, 0, .24, 1) forwards;
+}
+
+/* Fixed, page-level mecha watermark. This is intentionally separate from
+   the image nested inside each page hero. */
+body::after {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  content: "";
+  opacity: .11;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  animation: full-mecha-enter 1100ms cubic-bezier(.22, 1, .36, 1) 320ms both;
+}
+.home-page::after { background-image: url("/assets/img/mecha-home.webp"); }
+.projects-page::after { background-image: url("/assets/img/mecha-projects.webp"); }
+.blog-page::after { background-image: url("/assets/img/mecha-blog.webp"); }
+
+.site-shell {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  animation: page-settle 680ms cubic-bezier(.22, 1, .36, 1) 180ms both;
+}
+
+@keyframes page-curtain {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
+}
+@keyframes page-settle {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes full-mecha-enter {
+  0% { opacity: 0; transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+@keyframes mecha-enter {
+  0% { opacity: 0; transform: scale(2.09); }
+  100% { transform: scale(2); }
+}
+
+/* Original hero artwork, cropping offsets, fade, and entrance animation. */
+.manual-panel { background: transparent; }
+.mecha-layer {
+  z-index: -2;
+  overflow: hidden;
+}
+.mecha-layer::after {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 0%,
+    rgba(238, 241, 244, .86) 43%,
+    rgba(238, 241, 244, .18) 78%
+  );
+}
+.mecha-layer img {
+  animation: mecha-enter 1100ms cubic-bezier(.22, 1, .36, 1) 220ms both;
+  filter: contrast(1.08);
+}
+.mecha-home img {
+  inset: 0;
+  object-position: 150px 50px;
+  opacity: .62;
+}
+.mecha-home::after {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 0%,
+    rgba(238, 241, 244, .9) 37%,
+    rgba(238, 241, 244, .15) 78%
+  );
+}
+.mecha-projects img {
+  inset: 0;
+  object-position: -100px .5%;
+  opacity: .58;
+}
+.mecha-blog img {
+  inset: 0;
+  object-position: 200px 10%;
+  opacity: .56;
+}
+.page-hero .mecha-layer::after {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 0%,
+    rgba(238, 241, 244, .96) 38%,
+    rgba(238, 241, 244, .12) 76%
+  );
+}
+
+/* Restore the source template's open/close indicator motion. */
+details[open] summary span {
+  display: inline-block;
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+}
+
+@media (max-width: 700px) {
+  .mecha-home img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: 50% 25%;
+    opacity: .42;
+  }
+  .mecha-projects img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: 64% 10%;
+  }
+  .mecha-blog img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: 50% 10%;
+  }
+  .page-hero { min-height: 580px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { display: none; }
+  body::after { opacity: .11; transform: none; }
+  .site-shell, .mecha-layer img { opacity: 1; transform: none; }
+}
