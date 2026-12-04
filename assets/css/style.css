@@ -70,9 +70,9 @@ body::after {
   mix-blend-mode: multiply;
   animation: full-mecha-enter 1100ms cubic-bezier(.22, 1, .36, 1) 320ms both;
 }
-.home-page::after { background-image: url("/assets/img/mecha-home.webp"); }
-.projects-page::after { background-image: url("/assets/img/mecha-projects.webp"); }
-.blog-page::after { background-image: url("/assets/img/mecha-blog.webp"); }
+.home-page::after { background-image: url("/assets/img/mecha-home.png"); }
+.projects-page::after { background-image: url("/assets/img/mecha-projects.png"); }
+.blog-page::after { background-image: url("/assets/img/mecha-blog.png"); }
 
 .site-shell {
   position: relative;
